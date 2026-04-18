@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amici di Sabrina</title>
+  <style>
+    :root {
+      --bg: #F7F7F5;
+      --green-dark: #164B43;
+      --green-mid: #2F6259;
+      --green-soft: #5B8075;
+      --green-light: #8FACA0;
+      --panel: #FFFFFF;
+      --panel-soft: #E7EEEA;
+      --shadow-lg: 0 28px 90px rgba(22, 75, 67, 0.10);
+      --shadow-md: 0 18px 50px rgba(22, 75, 67, 0.05);
+      --shadow-sm: 0 18px 60px rgba(22, 75, 67, 0.06);
+      --radius-xl: 2rem;
+      --radius-2xl: 2.5rem;
+      --maxw: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--green-dark);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--maxw));
+      margin: 0 auto;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 1.5rem 0;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(22,75,67,.08);
+      box-shadow: 0 10px 30px rgba(22,75,67,.08);
+      display: grid;
+      place-items: center;
+      padding: .35rem;
+      overflow: hidden;
+    }
+
+    .logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+
+    .logo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #eef3f0, #dce8e2);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: .75rem;
+      color: var(--green-dark);
+      font-weight: 600;
+      padding: .5rem;
+    }
+
+    .brand-name-1 { font-size: 2rem; font-style: italic; line-height: 1; }
+    .brand-name-2 { margin-top: .25rem; font-size: .75rem; letter-spacing: .28em; text-transform: uppercase; color: var(--green-soft); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: .95rem;
+      color: var(--green-mid);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: .95rem 1.5rem;
+      border-radius: 999px;
+      font-size: .95rem;
+      font-weight: 600;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .btn:hover, .btn-outline:hover { transform: translateY(-2px); }
+    .btn {
+      background: var(--green-dark);
+      color: white;
+      box-shadow: 0 16px 30px rgba(22,75,67,0.16);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(22,75,67,.15);
+      color: var(--green-dark);
+      box-shadow: 0 4px 12px rgba(22,75,67,.06);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 2rem;
+    }
+
+    .decor-circle-1, .decor-circle-2, .paw, .paw-hero {
+      position: absolute;
+      pointer-events: none;
+    }
+    .decor-circle-1 {
+      top: -5rem; left: -3rem;
+      width: 16rem; height: 16rem;
+      border-radius: 50%;
+      border: 2px solid rgba(22,75,67,.10);
+    }
+    .decor-circle-2 {
+      top: 3rem; right: -7rem;
+      width: 26rem; height: 26rem;
+      border-radius: 50%;
+      border: 2px solid rgba(22,75,67,.15);
+    }
+
+    .paw, .paw-hero {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .75rem;
+      opacity: .45;
+      transform: rotate(-18deg);
+    }
+    .paw span, .paw-hero span {
+      display: block;
+      background: var(--green-light);
+      border-radius: 50%;
+    }
+    .paw span:nth-child(1), .paw-hero span:nth-child(1) { width: 3.5rem; height: 3.5rem; }
+    .paw span:nth-child(2), .paw-hero span:nth-child(2) { width: 4rem; height: 4rem; }
+    .paw span:nth-child(3), .paw-hero span:nth-child(3) {
+      width: 5rem; height: 5rem; grid-column: 1 / span 2; margin: 0 auto;
+    }
+    .paw { left: 8%; top: 7rem; }
+    .paw-hero { left: 2rem; top: 2rem; opacity: .25; }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 4rem;
+      align-items: center;
+      padding-top: .5rem;
+      padding-bottom: 3rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: .6rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(143,172,160,.5);
+      background: rgba(255,255,255,.75);
+      color: var(--green-soft);
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: .82rem;
+    }
+
+    h1 {
+      margin: 1rem 0 0;
+      font-size: clamp(3rem, 8vw, 5.2rem);
+      line-height: .95;
+      font-weight: 500;
+    }
+    h1 .light {
+      display: block;
+      margin-top: .4rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--green-soft);
+    }
+
+    .lead {
+      max-width: 42rem;
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--green-mid);
+    }
+
+    .hero-actions {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-card-wrap {
+      position: relative;
+      max-width: 36rem;
+      width: 100%;
+      margin-left: auto;
+    }
+    .hero-card-outline {
+      position: absolute;
+      inset: 1.5rem;
+      border-radius: 2rem;
+      border: 2px solid rgba(22,75,67,.1);
+    }
+    .hero-card {
+      position: relative;
+      background: rgba(255,255,255,.90);
+      border-radius: 2.5rem;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .dots { display: flex; gap: .6rem; margin-bottom: 1.5rem; opacity: .8; }
+    .dots span {
+      width: .75rem; height: .75rem; border-radius: 50%; background: var(--green-light);
+    }
+    .dots span:nth-child(2) { opacity: .7; }
+    .dots span:nth-child(3) { background: rgba(22,75,67,.2); }
+
+    .hero-visual {
+      position: relative;
+      min-height: 480px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 2rem;
+      background: var(--bg);
+      border-radius: 2rem;
+    }
+    .ring-1, .ring-2, .line-1, .shape-1 {
+      position: absolute;
+    }
+    .ring-1 {
+      inset: 2.5rem 2rem 2.5rem auto;
+      width: 72%;
+      border-radius: 999px;
+      border: 3px solid rgba(22,75,67,.95);
+      height: calc(100% - 5rem);
+    }
+    .ring-2 {
+      left: 2.5rem;
+      top: 2.8rem;
+      width: 10rem;
+      height: 10rem;
+      border: 3px solid rgba(22,75,67,.95);
+      border-right-color: transparent;
+      border-top-color: transparent;
+      border-radius: 50%;
+      transform: rotate(20deg);
+    }
+    .line-1 {
+      left: 2.7rem;
+      bottom: 2.7rem;
+      width: 12rem;
+      height: .5rem;
+      border-radius: 999px;
+      background: rgba(143,172,160,.9);
+    }
+    .shape-1 {
+      right: 2.2rem;
+      bottom: 3.2rem;
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 999px 999px 999px 0;
+      background: var(--green-light);
+      transform: rotate(10deg);
+    }
+
+    .logo-showcase {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 320px);
+      aspect-ratio: 1/1;
+      display: grid;
+      place-items: center;
+    }
+    .glow {
+      position: absolute;
+      inset: -18px;
+      background: rgba(255,255,255,.6);
+      filter: blur(28px);
+      border-radius: 2.2rem;
+    }
+    .logo-large {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 2rem;
+      background: white;
+      box-shadow: 0 18px 40px rgba(22,75,67,.14);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 1rem;
+    }
+    .logo-large img { max-height: 100%; object-fit: contain; }
+    .logo-large .logo-fallback { border-radius: 1.6rem; font-size: 1rem; }
+
+    .section { padding: 4rem 0; }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .8rem;
+      color: var(--green-mid);
+      font-size: .95rem;
+    }
+    .dot {
+      width: .7rem;
+      height: .7rem;
+      border-radius: 50%;
+      background: var(--green-light);
+      margin-top: .45rem;
+      flex: 0 0 auto;
+    }
+
+    .section-head { max-width: 46rem; margin-bottom: 3rem; }
+    .section-tag {
+      text-transform: uppercase;
+      letter-spacing: .25em;
+      color: var(--green-soft);
+      font-size: .8rem;
+    }
+    h2 {
+      margin: .7rem 0 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      font-weight: 500;
+    }
+    .section-desc {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--green-mid);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .card {
+      background: white;
+      border-radius: 2rem;
+      border: 1px solid rgba(22,75,67,.1);
+      padding: 1.7rem;
+      box-shadow: var(--shadow-md);
+      transition: transform .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .num {
+      width: 3rem; height: 3rem; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(143,172,160,.2);
+      color: var(--green-dark);
+      font-weight: 700; font-size: .95rem;
+      margin-bottom: 1.2rem;
+    }
+    .card h3 { margin: 0; font-size: 1.7rem; font-weight: 500; }
+    .card p { margin: .8rem 0 0; color: var(--green-mid); }
+
+    .about-box {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3rem;
+      background: var(--panel-soft);
+      border-radius: 2.5rem;
+      padding: 2.5rem;
+    }
+
+    .gallery-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+    .gallery-head p { max-width: 34rem; color: var(--green-mid); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .gallery-card {
+      position: relative;
+      min-height: 300px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border-radius: 2rem;
+      background: white;
+      border: 1px solid rgba(22,75,67,.1);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .gallery-watermark {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 5.5rem;
+      height: 5.5rem;
+      opacity: .08;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .gallery-ball {
+      width: 2.5rem; height: 2.5rem; border-radius: 50%;
+      background: rgba(143,172,160,.25); margin-bottom: 1rem;
+    }
+    .gallery-card h3 { margin: 0; font-size: 1.8rem; font-weight: 500; }
+    .gallery-card p { margin-top: .5rem; color: var(--green-mid); }
+
+    .contact-wrap {
+      background: var(--green-dark);
+      color: white;
+      border-radius: 2.5rem;
+      padding: 3rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .contact-panel {
+      background: rgba(255,255,255,.1);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .contact-panel p { margin: .4rem 0; color: rgba(255,255,255,.9); }
+    .contact-note { color: rgba(255,255,255,.8); }
+    .contact-btn {
+      margin-top: 1.2rem;
+      display: inline-flex;
+      background: white;
+      color: var(--green-dark);
+      padding: .95rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      text-align: center;
+      color: var(--green-soft);
+      font-size: .92rem;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-box,
+      .contact-grid,
+      .services-grid,
+      .gallery-grid,
+      .highlights {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-grid { gap: 2.5rem; }
+      .gallery-head { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 760px) {
+      .header-row,
+      nav,
+      .hero-grid,
+      .about-box,
+      .contact-grid,
+      .services-grid,
+      .gallery-grid,
+      .highlights {
+        grid-template-columns: 1fr;
+      }
+      .header-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav { justify-content: flex-start; }
+      .brand-name-1 { font-size: 1.6rem; }
+      .hero-visual { min-height: 360px; }
+      .hero-card { padding: 1.25rem; }
+      .contact-wrap { padding: 2rem; }
+      .section { padding: 3rem 0; }
+      .paw, .decor-circle-2 { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-row">
+      <a href="#top" class="brand">
+        <div class="logo">
+          <img src="logo.png" alt="Amici di Sabrina" onerror="this.replaceWith(this.nextElementSibling)">
+          <div class="logo-fallback" style="display:none;">Amici di Sabrina</div>
+        </div>
+        <div>
+          <div class="brand-name-1 serif">Amici</div>
+          <div class="brand-name-2">di Sabrina</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#servizi">Servizi</a>
+        <a href="#galleria">Galleria</a>
+        <a href="#contatti">Contatti</a>
+        <a href="#contatti" class="btn-outline" style="padding:.75rem 1.25rem;">Prenota</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="decor-circle-1"></div>
+    <div class="decor-circle-2"></div>
+    <div class="paw"><span></span><span></span><span></span></div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Toelettatura cani</div>
+        <h1 class="serif">Bellezza,<span class="light">cura e dolcezza</span></h1>
+        <p class="lead">
+          Un sito raffinato, morbido e riconoscibile, costruito attorno al tuo logo per trasmettere subito eleganza,
+          fiducia e amore per i cani.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contatti" class="btn">Prenota un appuntamento</a>
+          <a href="#servizi" class="btn-outline">Scopri i servizi</a>
+        </div>
+      </div>
+
+      <div class="hero-card-wrap">
+        <div class="hero-card-outline"></div>
+        <div class="hero-card">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="hero-visual">
+            <div class="ring-1"></div>
+            <div class="ring-2"></div>
+            <div class="line-1"></div>
+            <div class="shape-1"></div>
+            <div class="paw-hero"><span></span><span></span><span></span></div>
+
+            <div class="logo-showcase">
+              <div class="glow"></div>
+              <div class="logo-large">
+                <img src="logo.png" alt="Logo Amici di Sabrina" onerror="this.replaceWith(this.nextElementSibling)">
+                <div class="logo-fallback" style="display:none;">Inserisci qui il logo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem;">
+    <div class="container highlights">
+      <div class="highlight-item"><span class="dot"></span><span>Ambiente tranquillo e accogliente</span></div>
+      <div class="highlight-item"><span class="dot"></span><span>Trattamenti delicati e professionali</span></div>
+      <div class="highlight-item"><span class="dot"></span><span>Attenzione al benessere del cane</span></div>
+      <div class="highlight-item"><span class="dot"></span><span>Stile elegante, pulito e rassicurante</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="servizi">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Servizi</div>
+        <h2 class="serif">Tutto il necessario per il benessere del tuo cane</h2>
+        <p class="section-desc">
+          Una presentazione pulita e premium dei trattamenti, pensata per valorizzare il negozio con coerenza visiva.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="card">
+          <div class="num">01</div>
+          <h3 class="serif">Bagno &amp; Asciugatura</h3>
+          <p>Un trattamento delicato con prodotti selezionati per lasciare il manto morbido, pulito e profumato.</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3 class="serif">Taglio Personalizzato</h3>
+          <p>Toelettatura su misura in base alla razza, allo stile desiderato e alle esigenze del tuo cane.</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3 class="serif">Cura del Pelo</h3>
+          <p>Spazzolatura profonda, snodatura e mantenimento del mantello per un look sempre ordinato.</p>
+        </article>
+        <article class="card">
+          <div class="num">04</div>
+          <h3 class="serif">Zampe, Orecchie &amp; Igiene</h3>
+          <p>Piccoli dettagli che fanno la differenza per il benessere quotidiano del tuo amico a quattro zampe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container about-box">
+      <div>
+        <div class="section-tag">Chi siamo</div>
+        <h2 class="serif">Una coccola di bellezza per ogni amico a quattro zampe</h2>
+      </div>
+      <p class="section-desc" style="margin:0;">
+        Il design riprende la delicatezza del logo con sfondo chiaro, verdi polverosi, linee curve e dettagli morbidi.
+        Il risultato è un sito distintivo, raffinato e pienamente coordinato con il brand.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="galleria">
+    <div class="container">
+      <div class="gallery-head">
+        <div>
+          <div class="section-tag">Galleria</div>
+          <h2 class="serif">Uno spazio per dettagli, ambiente e trasformazioni</h2>
+        </div>
+        <p>Qui puoi inserire foto reali del salone, cani appena toelettati, prodotti e momenti di cura.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <div class="gallery-watermark">
+            <img src="logo.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <div class="gallery-ball"></div>
+            <h3 class="serif">Foto 1</h3>
+            <p>Segnaposto elegante per inserire immagini reali del negozio.</p>
+          </div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-watermark">
+            <img src="logo.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <div class="gallery-ball"></div>
+            <h3 class="serif">Foto 2</h3>
+            <p>Segnaposto elegante per inserire immagini reali del negozio.</p>
+          </div>
+        </article>
+        <article class="gallery-card">
+          <div class="gallery-watermark">
+            <img src="logo.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <div class="gallery-ball"></div>
+            <h3 class="serif">Foto 3</h3>
+            <p>Segnaposto elegante per inserire immagini reali del negozio.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contatti" style="padding-top:0;">
+    <div class="container contact-wrap">
+      <div class="contact-grid">
+        <div>
+          <div class="section-tag" style="color:rgba(255,255,255,.7)">Contatti</div>
+          <h2 class="serif">Prenota il prossimo momento di bellezza del tuo cane</h2>
+          <p class="contact-note section-desc" style="color:rgba(255,255,255,.8)">
+            Aggiungi numero di telefono, indirizzo, mappa, WhatsApp, Instagram e pulsante prenotazione.
+          </p>
+        </div>
+
+        <div class="contact-panel">
+          <p><strong>Indirizzo:</strong> Via da inserire, Città</p>
+          <p><strong>Telefono:</strong> +39 000 000 0000</p>
+          <p><strong>Orari:</strong> Lun - Sab | 9:00 - 18:30</p>
+          <p><strong>Instagram:</strong> @amicidisabrina</p>
+          <a href="#" class="contact-btn">Scrivici ora</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Versione HTML statica del layout “Amici di Sabrina”.</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('img[onerror]').forEach(function(img) {
+      img.addEventListener('error', function() {
+        var fallback = img.nextElementSibling;
+        if (fallback && fallback.classList.contains('logo-fallback')) {
+          fallback.style.display = 'grid';
+        }
+        img.remove();
+      });
+    });
+  </script>
+</body>
+</html>
